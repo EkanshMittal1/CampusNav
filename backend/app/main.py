@@ -15,10 +15,11 @@ app = FastAPI(title="CampusNav API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-    "http://localhost:5173",
-    "https://campus-3404vcap3-ekansh13.vercel.app",
-    "https://campus-nav-one.vercel.app"
-],
+        "http://localhost:5173",
+        "https://campus-3404vcap3-ekansh13.vercel.app",
+        "https://campus-nav-one.vercel.app",
+        "https://campus-k3xpf8kx-ekansh13.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
