@@ -1,0 +1,21 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+dist/
+
+# Uploads and datasets
+backend/uploads/
+backend/datasets/
+runs/
+
+# Environment variables
+.env
+.env.*
+
+# Editor
+.vscode/

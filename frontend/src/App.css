@@ -1,0 +1,165 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #172554;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.navbar {
+  background: #102344;
+  color: white;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h2 {
+  font-size: 25px;
+}
+
+.navbar span {
+  color: #60a5fa;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 35px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #64748b;
+  font-size: 17px;
+}
+
+.container {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 0 20px;
+}
+
+.upload-card, .results-card {
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+
+.upload-card h2, .results-card h2 {
+  margin-bottom: 20px;
+}
+
+input {
+  margin: 15px 0;
+  width: 100%;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.preview {
+  max-width: 100%;
+  max-height: 350px;
+  display: block;
+  margin: 20px auto;
+  border-radius: 10px;
+}
+
+.detection {
+  background: #f1f5f9;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.detection p {
+  margin: 5px 0;
+}
+
+.stats {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+}
+
+
+.detection-image-container {
+  position: relative;
+  width: 100%;
+  max-width: 750px;
+  margin: 25px auto;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.detection-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.detection-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.detection-list {
+  margin-top: 25px;
+}
+
+.detection {
+  background: #f5f3ff;
+  border-left: 4px solid #651fff;
+  padding: 12px 18px;
+  margin: 12px 0;
+  border-radius: 8px;
+}
+
+.detection p {
+  margin: 5px 0;
+}
