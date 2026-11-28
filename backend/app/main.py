@@ -16,7 +16,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://campus-nav-one.vercel.app/"
+        "https://campus-nav-one.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
