@@ -10,7 +10,7 @@ dist/
 
 # Uploads and datasets
 backend/uploads/
-backend/datasets/
+datasets/
 runs/
 
 # Environment variables
@@ -19,3 +19,4 @@ runs/
 
 # Editor
 .vscode/
+yolov8n.pt
