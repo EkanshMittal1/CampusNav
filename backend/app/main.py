@@ -1,13 +1,15 @@
 
-from email.mime import image
 
-from fastapi import FastAPI, UploadFile, File, HTTPException
+import json
+from datetime import datetime, timezone
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
 from PIL import Image
 from io import BytesIO
 from uuid import uuid4
 from ultralytics import YOLO
+
 
 app = FastAPI(title="CampusNav API")
 
@@ -30,6 +32,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 UPLOAD_DIR = BASE_DIR / "uploads"
 UPLOAD_DIR.mkdir(exist_ok=True)
+REPORTS_FILE = BASE_DIR / "reports.json"
+
+if not REPORTS_FILE.exists():
+    REPORTS_FILE.write_text("[]")
 
 MODEL_PATH = BASE_DIR / "models" / "best.pt"
 
@@ -46,9 +52,19 @@ def home():
 def health():
     return {"status": "running"}
 
+@app.get("/api/v1/reports")
+def get_reports():
+    reports = json.loads(REPORTS_FILE.read_text())
+    return reports
+
+
 
 @app.post("/api/v1/reports/upload")
-async def upload_image(file: UploadFile = File(...)):
+async def upload_image(
+    file: UploadFile = File(...),
+    latitude: float = Form(...),
+    longitude: float = Form(...)
+):
 
     # Check file type
     allowed_types = {
@@ -138,6 +154,24 @@ async def upload_image(file: UploadFile = File(...)):
             status_code=500,
             detail=f"Detection failed: {str(e)}"
         )
+
+    
+    # Save report for the damage map
+    if detections:
+        reports = json.loads(REPORTS_FILE.read_text())
+
+        for detection in detections:
+            reports.append({
+                "id": str(uuid4()),
+                "filename": filename,
+                "latitude": latitude,
+                "longitude": longitude,
+                "damage_type": detection["class_name"],
+                "confidence": detection["confidence"],
+                "timestamp": datetime.now(timezone.utc).isoformat()
+            })
+
+        REPORTS_FILE.write_text(json.dumps(reports, indent=4))
 
     return {
         "message": "Image processed successfully",
