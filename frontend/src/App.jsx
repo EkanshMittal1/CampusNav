@@ -1,6 +1,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import "./App.css";
+import "leaflet/dist/leaflet.css";
+import DamageMap from "./DamageMap";
 
 function App() {
   const [file, setFile] = useState(null);
@@ -8,6 +10,7 @@ function App() {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [mapRefresh, setMapRefresh] = useState(0);
 
   const imageRef = useRef(null);
   const canvasRef = useRef(null);
@@ -23,41 +26,59 @@ function App() {
     setError("");
   };
 
-  const handleUpload = async () => {
-    if (!file) {
-      setError("Please select an image first.");
-      return;
-    }
+  
+const handleUpload = async () => {
+  if (!file) {
+    setError("Please select an image first.");
+    return;
+  }
+
+  setLoading(true);
+  setError("");
+  setResult(null);
+
+  try {
+    // Get the device's current GPS location
+    const position = await new Promise((resolve, reject) => {
+      navigator.geolocation.getCurrentPosition(
+        resolve,
+        reject,
+        { enableHighAccuracy: true, timeout: 15000 }
+      );
+    });
 
     const formData = new FormData();
     formData.append("file", file);
+    formData.append("latitude", position.coords.latitude);
+    formData.append("longitude", position.coords.longitude);
 
-    setLoading(true);
-    setError("");
-    setResult(null);
-
-    try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/v1/reports/upload`,
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.detail || "Upload failed");
+    const response = await fetch(
+      `${import.meta.env.VITE_API_URL}/api/v1/reports/upload`,
+      {
+        method: "POST",
+        body: formData,
       }
+    );
 
-      setResult(data);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || "Upload failed");
     }
-  };
+
+    setResult(data);
+    setMapRefresh((prev) => prev + 1); // Trigger map refresh
+  } catch (err) {
+    setError(
+      err.code === 1
+        ? "Location permission denied. Allow location access and try again."
+        : err.message || "Unable to get your location."
+    );
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   // Draw YOLO bounding boxes over the uploaded image
   const drawBoundingBoxes = () => {
@@ -245,7 +266,9 @@ function App() {
         )}
 
       </main>
-
+        <section className="container">
+        <DamageMap key={mapRefresh} />
+        </section>
       <footer className="footer">
         CampusNav | AI-Based Road Damage Detection System
       </footer>

@@ -1,0 +1,56 @@
+[
+    {
+        "id": "14470e5d-9e01-401a-a31a-a42d4518c4a4",
+        "filename": "53594068-2456-4504-90c4-3259da24f820.jpg",
+        "latitude": 30.3515902,
+        "longitude": 76.3624934,
+        "damage_type": "D40",
+        "confidence": 0.6116,
+        "timestamp": "2026-11-28T14:25:16.938904+00:00"
+    },
+    {
+        "id": "807ed6f1-d75a-4246-a953-63c74c71ca51",
+        "filename": "53594068-2456-4504-90c4-3259da24f820.jpg",
+        "latitude": 30.3515902,
+        "longitude": 76.3624934,
+        "damage_type": "D40",
+        "confidence": 0.5813,
+        "timestamp": "2026-11-28T14:25:16.938917+00:00"
+    },
+    {
+        "id": "005202bc-9d12-4537-acd9-cd5a2a431771",
+        "filename": "53594068-2456-4504-90c4-3259da24f820.jpg",
+        "latitude": 30.3515902,
+        "longitude": 76.3624934,
+        "damage_type": "D00",
+        "confidence": 0.281,
+        "timestamp": "2026-11-28T14:25:16.938922+00:00"
+    },
+    {
+        "id": "9bbed7f1-3a89-4ae1-87ee-3b021f516641",
+        "filename": "53594068-2456-4504-90c4-3259da24f820.jpg",
+        "latitude": 30.3515902,
+        "longitude": 76.3624934,
+        "damage_type": "D20",
+        "confidence": 0.2611,
+        "timestamp": "2026-11-28T14:25:16.938926+00:00"
+    },
+    {
+        "id": "20c8d5ad-b34d-42bc-b955-0147a3b8d370",
+        "filename": "53594068-2456-4504-90c4-3259da24f820.jpg",
+        "latitude": 30.3515902,
+        "longitude": 76.3624934,
+        "damage_type": "D20",
+        "confidence": 0.2581,
+        "timestamp": "2026-11-28T14:25:16.938930+00:00"
+    },
+    {
+        "id": "c6f5c0e0-92f2-422e-be35-cb41b668c445",
+        "filename": "354ee5ad-b0e8-43c9-82d8-b6220524d116.jpg",
+        "latitude": 30.3515952,
+        "longitude": 76.362404,
+        "damage_type": "D20",
+        "confidence": 0.4768,
+        "timestamp": "2026-11-28T14:30:47.694664+00:00"
+    }
+]
